@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service              # Tipe resource: Service
+metadata:
+  name: k6-api-service     # Nama service
+spec:
+  type: NodePort           # Ekspos ke luar cluster via port di host
+  selector:
+    app: k6-api            # Hubungkan ke Pod berlabel "app: k6-api"
+  ports:
+    - protocol: TCP
+      port: 80             # Port internal cluster
+      targetPort: 8000     # Port container (harus sama dengan containerPort di Deployment)
+      nodePort: 30080      # Port di komputer kamu (akses via localhost:30080)
+      

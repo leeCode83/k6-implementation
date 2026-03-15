@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment # Tipe resource: Deployment
+metadata:
+  name: k6-api-deployment # Nama deployment
+spec:
+  replicas: 2 # Jalankan 2 Pod sekaligus
+  selector:
+    matchLabels:
+      app: k6-api # Deployment ini mengatur Pod berlabel "app: k6-api"
+  template: # Template untuk setiap Pod yang dibuat
+    metadata:
+      labels:
+        app: k6-api # Label Pod – harus sama dengan selector di atas
+    spec:
+      containers:
+        - name: k6-api-container
+          image: k6-integration-api:latest # Image Docker yang sudah di-build
+          imagePullPolicy: Never # Pakai image lokal, jangan pull dari internet
+          ports:
+            - containerPort: 8000 # Port yang diekspos oleh container
+          env: # Environment variables
+            - name: SUPABASE_URL
+              value: "http://host.minikube.internal:54321"
+            - name: SUPABASE_KEY
+              value: "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH"
+              

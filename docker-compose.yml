@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: .
+    container_name: fastapi_app
+    ports:
+      - "8000:8000"
+    environment:
+      # SUPABASE_URL harus mengarah ke host (bukan 127.0.0.1) karena
+      # dari dalam container, 127.0.0.1 menunjuk ke container itu sendiri.
+      # host.docker.internal adalah alias ke IP mesin host di Windows/Mac.
+      - SUPABASE_URL=http://host.docker.internal:54321
+      - SUPABASE_KEY=${SUPABASE_KEY}
+    extra_hosts:
+      # Pastikan host.docker.internal selalu tersedia (diperlukan di Linux)
+      - "host.docker.internal:host-gateway"
+    networks:
+      - supabase_network_k6-integration-api # Network yang dibuat Supabase local
+    restart: unless-stopped
+
+networks:
+  supabase_network_k6-integration-api:
+    external: true # Network sudah dibuat oleh Supabase local, jangan dibuat ulang
+    
